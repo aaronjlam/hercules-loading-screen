@@ -41,33 +41,25 @@ const BUILD=1.1,FILL=0.8,HOLD=2.6,FADE=0.6,FS=BUILD*0.92,CYC=FS+FILL+HOLD+FADE;
 - `FILL` — seconds for the colour fill
 - `HOLD` / `FADE` — how long the finished ship stays, and its fade-out, before the demo loops
 
-## Publish on GitHub Pages
+## Deploy
 
-1. Create a new repository on GitHub (for example `hercules-loading-screen`).
-2. Upload everything in this folder to the repository's root — `index.html`, `icon.png`, `README.md`, `.nojekyll` and the `vendor/` folder. On github.com: **Add file → Upload files**, then drag the folder contents in and commit.
-3. Go to **Settings → Pages**. Under **Build and deployment**, set **Source** to *Deploy from a branch*, pick the `main` branch and the `/ (root)` folder, and save.
-4. After a minute the page is live at `https://<your-username>.github.io/<repository-name>/`.
+### Vercel
 
-Or from a terminal:
+1. In Vercel, choose **Add New → Project** and import this repository.
+2. Leave **Framework Preset** as *Other*, with no build command and the root directory as `./`.
+3. Click **Deploy**. Every commit to `main` redeploys automatically.
 
-```bash
-cd hercules-loading-screen
-git init
-git add .
-git commit -m "Hercules loading screen"
-git branch -M main
-git remote add origin https://github.com/<your-username>/hercules-loading-screen.git
-git push -u origin main
-```
+### GitHub Pages (alternative)
 
-Then turn on Pages as in step 3.
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to *Deploy from a branch*, pick `main` and `/ (root)`, and save.
+3. After a minute the page is live at `https://<your-username>.github.io/hercules-loading-screen/`.
 
 ## Run it locally
 
 The page loads Three.js as a JavaScript module, which browsers block when a file is opened straight from disk (`file://`). Serve the folder instead:
 
 ```bash
-cd hercules-loading-screen
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
@@ -78,14 +70,15 @@ Any static server works (`npx serve`, the VS Code Live Server extension, and so 
 
 ```
 hercules-loading-screen/
-├── index.html                 # the whole loading screen: markup, styles and code
-├── icon.png                   # original app icon, used by "Show icon"
-├── vendor/
-│   ├── three.module.min.js    # Three.js r169 (bundled so the page works offline)
-│   └── THREE-LICENSE.txt      # Three.js MIT licence
-├── .nojekyll                  # tells GitHub Pages to serve files as-is
+├── index.html             # the whole loading screen: markup, styles and code
+├── three.module.min.js    # Three.js r169, bundled so the page needs no CDN
+├── icon.png               # original app icon, used by "Show icon"
+├── THREE-LICENSE.txt      # Three.js MIT licence
+├── LICENSE                # this project's MIT licence
 └── README.md
 ```
+
+`index.html` imports Three.js from `./three.module.min.js`, so keep the two files side by side. If you move the library into a folder, update the `import` line near the top of the script to match.
 
 ## Using it in the real app
 
@@ -96,7 +89,7 @@ The demo runs on a timer and loops. In production:
 - At 100%, hand over to the app's first screen instead of looping.
 - Fall back to **2D** or **Static** when WebGL is unavailable, and use **Static** when the device asks for reduced motion.
 
-## Credits
+## Licence
 
-- 3D rendering by [Three.js](https://threejs.org/) r169, MIT licence — see `vendor/THREE-LICENSE.txt`.
-- Ship, sea and animation are original code written for this project.
+- This project: MIT — see [`LICENSE`](LICENSE).
+- 3D rendering by [Three.js](https://threejs.org/) r169, MIT — see [`THREE-LICENSE.txt`](THREE-LICENSE.txt).
